@@ -5,6 +5,7 @@ Project Lombok is a very useful tool for Java projects to reduce boiler-plate co
 ## Project Lombok Maven
 Create a simple maven project using - https://www.javaguides.net/2018/11/how-to-create-simple-maven-project-in.html
 Add the below dependency in your maven project pom.xml file:
+```xml
 <!-- https://mvnrepository.com/artifact/org.projectlombok/lombok -->
 <dependency>
 	<groupId>org.projectlombok</groupId>
@@ -12,6 +13,7 @@ Add the below dependency in your maven project pom.xml file:
 	<version>1.18.4</version>
 	<scope>provided</scope>
 </dependency>
+```
 ## Adding the Lombok Plugin in IDE (Eclipse)
 Here are the installation steps for Windows:
 
