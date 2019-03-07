@@ -136,4 +136,7 @@ public class User
   }
 }
 ```
+This is very simple example, you can check out https://projectlombok.org/features/Builder link to create more complex builder APIs for your Java classes.
 
+## Reference
+https://projectlombok.org/features/Builder
