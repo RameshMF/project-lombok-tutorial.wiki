@@ -29,7 +29,7 @@ Here are the installation steps for Windows:
 * This command will open window as shown in the picture below, install and quit the installer and restart eclipse.
 
 diagram here
-## With Project Lombok
+## Without Project Lombok
 ```java
 package net.javaguides.lombok;
 
@@ -223,3 +223,5 @@ public class LombokTest {
     }
 }
 ```
+## Reference
+https://projectlombok.org/features/Data
