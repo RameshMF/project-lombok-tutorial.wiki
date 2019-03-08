@@ -1,89 +1,18 @@
-We can use Project Lombok provided a @Cleanup annotation to ensure a given resource is automatically cleaned up before the code execution path exits your current scope.
-
-When we use a resource like BufferedReader, FileReader, InputStream, OutputStream in Java, we should remember to close that resource after using.
-## Without Project Lombok
-Before Java 7, we can close a resource in a finally block as below:
-```java
-package net.javaguides.lombok.cleanup;
-
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
-
-public class BufferedReaderExample {
-    public static void main(String[] args) throws IOException {
-        FileReader fr = null;
-        BufferedReader br = null;
-        try {
-            fr = new FileReader("sample.txt");
-            br = new BufferedReader(fr);
-            String sCurrentLine;
-
-            while ((sCurrentLine = br.readLine()) != null) {
-                System.out.println(sCurrentLine);
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        } finally {
-            if (fr != null) {
-                fr.close();
-            }
-
-            if (br != null) {
-                br.close();
-            }
-        }
-    }
-}
-```
-Since Java 7, we can use the try with resource to close the resource automatically as below:
-```java
-package net.javaguides.lombok.cleanup;
-
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
-
-public class BufferedReaderExample {
-    public static void main(String[] args) throws IOException {
-        try (FileReader fr = new FileReader("sample.txt");) {
-            BufferedReader br = new BufferedReader(fr);
-            String sCurrentLine;
-
-            while ((sCurrentLine = br.readLine()) != null) {
-                System.out.println(sCurrentLine);
-            }
-        }
-    }
-}
-```
-Using try with resource, Java will invoke the method close() of the resource after using automatically.
-
-## With Project Lombok
-With Project Lombok, we have another alternative way to close a resource automatically by using @Cleanup annotation:
-```java
-package net.javaguides.lombok.cleanup;
-
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
-
-import lombok.Cleanup;
-
-public class BufferedReaderLombokExample {
-    public static void main(String[] args) throws IOException {
-        @Cleanup
-        FileReader fr = new FileReader("sample.txt");
-
-        @Cleanup
-        BufferedReader br = new BufferedReader(fr);
-        String sCurrentLine;
-
-        while ((sCurrentLine = br.readLine()) != null) {
-            System.out.println(sCurrentLine);
-        }
-    }
-}
-```
-## Reference
-https://projectlombok.org/features/Cleanup
+<div>
+<h2>
+Related Project Lombok Articles</h2>
+<div>
+1.&nbsp;<a href="https://www.javaguides.net/2019/03/project-lombok-nonnull-annotation-example.html" target="_blank">Project Lombok - @NonNull Annotation Example</a></div>
+<div>
+2.&nbsp;<a href="https://www.javaguides.net/2019/03/project-lombok-getter-setter-and-constructor-example.html" target="_blank">Project Lombok - Getter, Setter and Constructor Example</a>&nbsp;</div>
+<div>
+<span style="color: #24292e; font-family: , &quot;blinkmacsystemfont&quot; , &quot;segoe ui&quot; , &quot;helvetica&quot; , &quot;arial&quot; , sans-serif , &quot;apple color emoji&quot; , &quot;segoe ui emoji&quot; , &quot;segoe ui symbol&quot;;">3.&nbsp;<a href="https://www.javaguides.net/2019/03/project-lombok-tostring-equals-and-hashcode-method-example.html" target="_blank">Project Lombok - toString(), equals() and hashCode() Method Example</a></span></div>
+<div>
+4.&nbsp;<a href="https://www.javaguides.net/2019/03/project-lombok-data-annotation-example.html" target="_blank">Project Lombok - @Data Annotation Example</a><br>
+5.&nbsp;<a href="https://www.javaguides.net/2019/03/project-lombok-builder-pattern-using-builder-annotation.html" target="_blank">Project Lombok - Builder Pattern using @Builder Annotation</a></div>
+<div>
+6.&nbsp;<a href="https://www.javaguides.net/2019/03/project-lombok-logging-slf4j-annotation-example.html" target="_blank">Project Lombok - Logging @Slf4j Annotation Example</a><br>
+7.&nbsp;<a href="https://www.javaguides.net/2019/03/project-lombok-automatic-resource-management-using-cleanup.html" target="_blank">Project Lombok - Automatic Resource Management using @Cleanup</a></div>
+<div>
+8.&nbsp;<a href="https://www.javaguides.net/2019/03/project-lombok-synchronized-annotation-example.html" target="_blank">Project Lombok - @Synchronized Annotation Example</a>&nbsp;</div>
+</div>
