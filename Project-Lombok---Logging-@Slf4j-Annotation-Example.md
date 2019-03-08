@@ -1,107 +1,18 @@
-In this post, I will demonstrate how to reduce boilerplate code while logging in Java applications using Project Lombok @Slf4j annotation with an example.
-
-
-## Project Lombok Maven
-1. Create a simple maven project using - https://www.javaguides.net/2018/11/how-to-create-simple-maven-project-in.html 
-2. Add the below dependency in your maven project pom.xml file:
-```xml
-<!-- https://mvnrepository.com/artifact/org.projectlombok/lombok -->
-<dependency>
-	<groupId>org.projectlombok</groupId>
-	<artifactId>lombok</artifactId>
-	<version>1.18.4</version>
-	<scope>provided</scope>
-</dependency>
-```
-## Adding the Lombok Plugin in IDE (Eclipse)
-Here are the installation steps for Windows:
-
-* Downloaded jar from https://projectlombok.org/download or use the jar which is downloaded from your maven build.
-* Execute command in terminal: java -jar lombok.jar
-* This command will open window as shown in the picture below, install and quit the installer and restart eclipse.
-
-## Without Project Lombok
-Let's write a source code without using Project Lombok:
-```java
-package net.javaguides.lombok.logging;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import net.javaguides.lombok.User;
-
-public class UserService {
-    public static final Logger LOGGER = LoggerFactory.getLogger(UserService.class);
-
-    public void saveUser() {
-        LOGGER.debug("inside saveUser() method");
-    }
-
-    public void updateUser() {
-        LOGGER.debug("inside updateUser() method");
-    }
-
-    public User findUser(long id) {
-        LOGGER.debug("inside findUser() method");
-        LOGGER.info(new Long(id).toString());
-        return null;
-    }
-
-    public void deleteUser(long id) {
-        LOGGER.debug("inside deleteUser() method");
-        LOGGER.info(new Long(id).toString());
-    }
-}
-```
-## With Project Lombok
-Let's re-write above code using Project Lombok @Slf4j annotation:
-```java
-package net.javaguides.lombok.logging;
-
-import lombok.extern.slf4j.Slf4j;
-import net.javaguides.lombok.User;
-
-@Slf4j
-public class UserServiceLombok {
-
-    public void saveUser() {
-        log.debug("inside saveUser() method");
-    }
-
-    public void updateUser() {
-        log.debug("inside updateUser() method");
-    }
-
-    public User findUser(long id) {
-        log.debug("inside findUser() method");
-        log.info(new Long(id).toString());
-        return null;
-    }
-
-    public void deleteUser(long id) {
-        log.debug("inside deleteUser() method");
-        log.info(new Long(id).toString());
-    }
-
-    public static void main(String[] args) {
-        UserServiceLombok userService = new UserServiceLombok();
-        userService.saveUser();
-        userService.updateUser();
-        userService.deleteUser(100 L);
-        userService.findUser(100 L);
-    }
-}
-```
-Below is some others annotation for other Logging frameworks:
-
-* @CommonsLog: org.apache.commons.logging.Log
-* @JBossLog: org.jboss.logging.Logger
-* @Log: java.util.logging.Logger
-* @Log4j: org.apache.log4j.Logger
-* @Log4j2: org.apache.logging.log4j.Logger
-* @XSlf4j: org.slf4j.ext.XLogger
-
-Check out more examples at https://projectlombok.org/features/log
-
-## Reference
-https://projectlombok.org/features/log
+<div>
+<h2>
+Related Project Lombok Articles</h2>
+<div>
+1.&nbsp;<a href="https://www.javaguides.net/2019/03/project-lombok-nonnull-annotation-example.html" target="_blank">Project Lombok - @NonNull Annotation Example</a></div>
+<div>
+2.&nbsp;<a href="https://www.javaguides.net/2019/03/project-lombok-getter-setter-and-constructor-example.html" target="_blank">Project Lombok - Getter, Setter and Constructor Example</a>&nbsp;</div>
+<div>
+<span style="color: #24292e; font-family: , &quot;blinkmacsystemfont&quot; , &quot;segoe ui&quot; , &quot;helvetica&quot; , &quot;arial&quot; , sans-serif , &quot;apple color emoji&quot; , &quot;segoe ui emoji&quot; , &quot;segoe ui symbol&quot;;">3.&nbsp;<a href="https://www.javaguides.net/2019/03/project-lombok-tostring-equals-and-hashcode-method-example.html" target="_blank">Project Lombok - toString(), equals() and hashCode() Method Example</a></span></div>
+<div>
+4.&nbsp;<a href="https://www.javaguides.net/2019/03/project-lombok-data-annotation-example.html" target="_blank">Project Lombok - @Data Annotation Example</a><br>
+5.&nbsp;<a href="https://www.javaguides.net/2019/03/project-lombok-builder-pattern-using-builder-annotation.html" target="_blank">Project Lombok - Builder Pattern using @Builder Annotation</a></div>
+<div>
+6.&nbsp;<a href="https://www.javaguides.net/2019/03/project-lombok-logging-slf4j-annotation-example.html" target="_blank">Project Lombok - Logging @Slf4j Annotation Example</a><br>
+7.&nbsp;<a href="https://www.javaguides.net/2019/03/project-lombok-automatic-resource-management-using-cleanup.html" target="_blank">Project Lombok - Automatic Resource Management using @Cleanup</a></div>
+<div>
+8.&nbsp;<a href="https://www.javaguides.net/2019/03/project-lombok-synchronized-annotation-example.html" target="_blank">Project Lombok - @Synchronized Annotation Example</a>&nbsp;</div>
+</div>
